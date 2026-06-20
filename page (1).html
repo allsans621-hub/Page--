@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment ALL SANS</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#050505;
+color:#fff;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:450px;
+}
+
+.payment-box{
+background:#111;
+border:2px solid #ff0000;
+border-radius:25px;
+padding:25px;
+box-shadow:
+0 0 10px #ff0000,
+0 0 20px #ff0000,
+0 0 40px #ff0000;
+}
+
+.title{
+text-align:center;
+font-size:30px;
+font-weight:bold;
+margin-bottom:25px;
+color:#ff4d4d;
+text-shadow:0 0 15px red;
+}
+
+.dana-box{
+background:#151515;
+border:2px solid #ff0000;
+border-radius:18px;
+padding:20px;
+text-align:center;
+cursor:pointer;
+transition:.3s;
+box-shadow:
+0 0 10px #ff0000,
+0 0 20px #ff0000;
+}
+
+.dana-box:hover{
+transform:scale(1.03);
+}
+
+.dana-logo{
+width:100px;
+margin-bottom:10px;
+}
+
+.number{
+font-size:22px;
+font-weight:bold;
+}
+
+.copy{
+margin-top:8px;
+font-size:13px;
+color:#ccc;
+}
+
+.qris-title{
+margin-top:25px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+color:#ff4d4d;
+}
+
+.qris-box{
+margin-top:15px;
+padding:12px;
+border-radius:20px;
+border:2px solid #ff0000;
+box-shadow:
+0 0 10px #ff0000,
+0 0 20px #ff0000,
+0 0 40px #ff0000;
+cursor:pointer;
+}
+
+.qris{
+width:100%;
+border-radius:15px;
+display:block;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.96);
+z-index:999;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.back-btn{
+position:absolute;
+top:15px;
+left:15px;
+background:red;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 15px red;
+}
+
+.popup img{
+width:90%;
+max-width:550px;
+border-radius:15px;
+border:3px solid red;
+box-shadow:
+0 0 20px red,
+0 0 40px red;
+}
+
+.download-btn{
+margin-top:20px;
+background:red;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:
+0 0 15px red,
+0 0 30px red;
+}
+
+.notif{
+position:fixed;
+top:20px;
+right:20px;
+background:red;
+color:white;
+padding:12px 20px;
+border-radius:10px;
+font-weight:bold;
+display:none;
+box-shadow:0 0 15px red;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="payment-box">
+
+<div class="title">PAYMENT</div>
+
+<div class="dana-box" onclick="copyDana()">
+<img class="dana-logo" src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg">
+
+<div class="number">083140875103</div>
+
+<div class="copy">
+Klik untuk menyalin nomor DANA
+</div>
+</div>
+
+<div class="qris-title">QRIS PAYMENT</div>
+
+<div class="qris-box" onclick="openQR()">
+<img class="qris" src="https://files.catbox.moe/w48p01.jpeg">
+</div>
+
+</div>
+
+</div>
+
+<div class="popup" id="popup">
+
+<button class="back-btn" onclick="closeQR()">
+⬅ Kembali
+</button>
+
+<img src="https://files.catbox.moe/w48p01.jpeg">
+
+<a href="https://files.catbox.moe/w48p01.jpeg" download>
+<button class="download-btn">
+⬇ Download QRIS
+</button>
+</a>
+
+</div>
+
+<div class="notif" id="notif">
+Nomor DANA berhasil disalin!
+</div>
+
+<script>
+function copyDana(){
+navigator.clipboard.writeText("083140875103");
+
+const notif=document.getElementById("notif");
+notif.style.display="block";
+
+setTimeout(()=>{
+notif.style.display="none";
+},2000);
+}
+
+function openQR(){
+document.getElementById("popup").style.display="flex";
+}
+
+function closeQR(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
